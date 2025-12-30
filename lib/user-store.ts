@@ -65,7 +65,7 @@ function generateId(): string {
 // 获取当前用户
 export function getCurrentUser(): User | null {
   if (typeof window === 'undefined') return null;
-  
+
   try {
     const data = localStorage.getItem(USER_KEY);
     return data ? JSON.parse(data) : null;
@@ -76,10 +76,23 @@ export function getCurrentUser(): User | null {
 
 // 创建新用户（注册）
 export function createUser(email: string, name: string, password: string): User {
+  // Validate inputs
+  if (!email || typeof email !== 'string' || !email.trim() || !email.includes('@')) {
+    throw new Error('Invalid email address');
+  }
+
+  if (!name || typeof name !== 'string' || !name.trim()) {
+    throw new Error('Name cannot be empty');
+  }
+
+  if (!password || typeof password !== 'string' || password.trim().length < 6) {
+    throw new Error('Password must be at least 6 characters');
+  }
+
   const user: User = {
     id: generateId(),
-    email,
-    name,
+    email: email.trim(),
+    name: name.trim(),
     membershipTier: 'free',
     createdAt: Date.now(),
     lastLoginAt: Date.now(),
@@ -91,29 +104,29 @@ export function createUser(email: string, name: string, password: string): User 
       dailyReminder: false,
     },
   };
-  
+
   if (typeof window !== 'undefined') {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
     // 存储密码hash（实际应用中应该在服务端处理）
     localStorage.setItem(`${USER_KEY}_auth`, btoa(password));
   }
-  
+
   return user;
 }
 
 // 登录
 export function loginUser(email: string, password: string): User | null {
   if (typeof window === 'undefined') return null;
-  
+
   const user = getCurrentUser();
   if (!user || user.email !== email) return null;
-  
+
   const storedPassword = localStorage.getItem(`${USER_KEY}_auth`);
   if (storedPassword !== btoa(password)) return null;
-  
+
   user.lastLoginAt = Date.now();
   localStorage.setItem(USER_KEY, JSON.stringify(user));
-  
+
   return user;
 }
 
@@ -128,13 +141,13 @@ export function logoutUser(): void {
 export function updateUser(updates: Partial<User>): User | null {
   const user = getCurrentUser();
   if (!user) return null;
-  
+
   const updatedUser = { ...user, ...updates };
-  
+
   if (typeof window !== 'undefined') {
     localStorage.setItem(USER_KEY, JSON.stringify(updatedUser));
   }
-  
+
   return updatedUser;
 }
 
@@ -142,13 +155,13 @@ export function updateUser(updates: Partial<User>): User | null {
 export function updateUserProfile(profile: Partial<UserProfile>): User | null {
   const user = getCurrentUser();
   if (!user) return null;
-  
+
   user.profile = { ...user.profile, ...profile };
-  
+
   if (typeof window !== 'undefined') {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
   }
-  
+
   return user;
 }
 
@@ -156,33 +169,33 @@ export function updateUserProfile(profile: Partial<UserProfile>): User | null {
 export function upgradeMembership(tier: MembershipTier, durationDays: number): User | null {
   const user = getCurrentUser();
   if (!user) return null;
-  
+
   user.membershipTier = tier;
   user.membershipExpiry = Date.now() + durationDays * 24 * 60 * 60 * 1000;
-  
+
   if (typeof window !== 'undefined') {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
   }
-  
+
   return user;
 }
 
 // 检查会员状态
 export function checkMembershipStatus(): { isActive: boolean; tier: MembershipTier; daysRemaining: number } {
   const user = getCurrentUser();
-  
+
   if (!user) {
     return { isActive: false, tier: 'free', daysRemaining: 0 };
   }
-  
+
   if (user.membershipTier === 'free') {
     return { isActive: true, tier: 'free', daysRemaining: Infinity };
   }
-  
+
   const now = Date.now();
   const expiry = user.membershipExpiry || 0;
   const daysRemaining = Math.max(0, Math.ceil((expiry - now) / (24 * 60 * 60 * 1000)));
-  
+
   return {
     isActive: now < expiry,
     tier: user.membershipTier,
@@ -193,7 +206,7 @@ export function checkMembershipStatus(): { isActive: boolean; tier: MembershipTi
 // 获取测试结果历史
 export function getTestResults(): TestResult[] {
   if (typeof window === 'undefined') return [];
-  
+
   try {
     const data = localStorage.getItem(TEST_RESULTS_KEY);
     return data ? JSON.parse(data) : [];
@@ -208,7 +221,7 @@ export function saveTestResult(result: Omit<TestResult, 'id'>): TestResult {
     ...result,
     id: generateId(),
   };
-  
+
   if (typeof window !== 'undefined') {
     const results = getTestResults();
     results.push(testResult);
@@ -216,7 +229,7 @@ export function saveTestResult(result: Omit<TestResult, 'id'>): TestResult {
     const trimmed = results.slice(-500);
     localStorage.setItem(TEST_RESULTS_KEY, JSON.stringify(trimmed));
   }
-  
+
   return testResult;
 }
 
@@ -228,7 +241,7 @@ export function getTestResultsByType(testType: string): TestResult[] {
 // 获取测试统计
 export function getTestStatistics() {
   const results = getTestResults();
-  
+
   const stats = {
     totalTests: results.length,
     testsByType: {} as Record<string, number>,
@@ -236,34 +249,34 @@ export function getTestStatistics() {
     recentTrend: 'stable' as 'improving' | 'declining' | 'stable',
     lastTestDate: results.length > 0 ? results[results.length - 1].timestamp : null,
   };
-  
+
   // 按类型统计
   results.forEach(r => {
     stats.testsByType[r.testType] = (stats.testsByType[r.testType] || 0) + 1;
   });
-  
+
   // 计算平均分
   const scoresByType: Record<string, number[]> = {};
   results.forEach(r => {
     if (!scoresByType[r.testType]) scoresByType[r.testType] = [];
     scoresByType[r.testType].push(r.score);
   });
-  
+
   Object.entries(scoresByType).forEach(([type, scores]) => {
     stats.averageScores[type] = scores.reduce((a, b) => a + b, 0) / scores.length;
   });
-  
+
   // 计算趋势
   if (results.length >= 10) {
     const recent = results.slice(-5);
     const older = results.slice(-10, -5);
     const recentAvg = recent.reduce((a, b) => a + b.score, 0) / recent.length;
     const olderAvg = older.reduce((a, b) => a + b.score, 0) / older.length;
-    
+
     if (recentAvg > olderAvg * 1.05) stats.recentTrend = 'improving';
     else if (recentAvg < olderAvg * 0.95) stats.recentTrend = 'declining';
   }
-  
+
   return stats;
 }
 
