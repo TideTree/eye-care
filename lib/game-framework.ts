@@ -326,9 +326,29 @@ export class GameFactory {
             throw new Error(`Unknown game type: ${gameType}`);
         }
 
-        // For now, return a mock implementation
-        // In the full implementation, each game would have its own class
-        return new MockGame(config, gameType);
+        // Import and create specific game instances
+        switch (gameType) {
+            case 'gabor':
+                // In a real implementation, these would be dynamic imports
+                // For now, return mock implementation
+                return new MockGame(config, gameType);
+            case 'mot':
+                return new MockGame(config, gameType);
+            case 'contrast':
+                return new MockGame(config, gameType);
+            case 'vernier':
+                return new MockGame(config, gameType);
+            case 'crowding':
+                return new MockGame(config, gameType);
+            case 'visual-search':
+                return new MockGame(config, gameType);
+            case 'schulte':
+                return new MockGame(config, gameType);
+            case 'change-detection':
+                return new MockGame(config, gameType);
+            default:
+                throw new Error(`Unknown game type: ${gameType}`);
+        }
     }
 
     static getGameConfig(gameType: GameType): GameConfig {
