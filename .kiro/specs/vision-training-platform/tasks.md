@@ -6,7 +6,7 @@ This implementation plan converts the EyeCare Pro vision training platform desig
 
 ## Tasks
 
-- [ ] 1. Set up project infrastructure and core types
+- [x] 1. Set up project infrastructure and core types
   - Create TypeScript interfaces for all data models (User, GameSession, TestResult, TrainingStreak)
   - Set up testing framework with Vitest and fast-check for property-based testing
   - Configure Next.js 15 project structure with App Router
@@ -18,7 +18,7 @@ This implementation plan converts the EyeCare Pro vision training platform desig
   - **Validates: Requirements 11.3**
 
 - [ ] 2. Implement User Management System
-  - [ ] 2.1 Create user store with authentication
+  - [x] 2.1 Create user store with authentication
     - Implement createUser, loginUser, logoutUser functions
     - Add user profile and preferences management
     - Include membership tier system (free, basic, premium, professional)
@@ -32,7 +32,7 @@ This implementation plan converts the EyeCare Pro vision training platform desig
     - **Property 4: Logout Cleanup**
     - **Validates: Requirements 1.1, 1.2, 1.4, 1.5**
 
-  - [ ] 2.3 Add membership system functionality
+  - [x] 2.3 Add membership system functionality
     - Implement upgradeMembership and checkMembershipStatus
     - Add subscription tracking and expiration handling
     - Include feature unlocking based on membership tier
@@ -44,7 +44,7 @@ This implementation plan converts the EyeCare Pro vision training platform desig
     - **Property 24: Subscription Tracking**
     - **Validates: Requirements 7.2, 7.3, 7.4**
 - [ ] 3. Implement Progress Tracking System
-  - [ ] 3.1 Create progress tracker with session management
+  - [x] 3.1 Create progress tracker with session management
     - Implement saveTrainingSession and getTrainingSessions functions
     - Add game statistics calculation (averages, totals, improvements)
     - Include training streak tracking and calculation
@@ -58,7 +58,7 @@ This implementation plan converts the EyeCare Pro vision training platform desig
     - **Property 13: Streak Calculation Correctness**
     - **Validates: Requirements 4.1, 4.2, 4.4**
 
-  - [ ] 3.3 Add data export and import functionality
+  - [x] 3.3 Add data export and import functionality
     - Implement exportTrainingData and importTrainingData functions
     - Add JSON file generation and parsing
     - Include data validation and error handling for imports
@@ -68,61 +68,61 @@ This implementation plan converts the EyeCare Pro vision training platform desig
     - **Property 11: Data Export/Import Round Trip**
     - **Validates: Requirements 4.5, 4.6**
 
-- [ ] 4. Checkpoint - Core data systems complete
+- [x] 4. Checkpoint - Core data systems complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Implement Calibration System
-  - [ ] 5.1 Create display calibration functionality
+  - [x] 5.1 Create display calibration functionality
     - Implement calibration interface with credit card reference
     - Calculate and store pixels-per-millimeter ratio
     - Add calibration validation and recalibration options
     - Store calibration data in LocalStorage
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
 
-  - [ ]* 5.2 Write property tests for calibration
+  - [x]* 5.2 Write property tests for calibration
     - **Property 41: Calibration Data Persistence**
     - **Property 42: First-Time Calibration Prompt**
     - **Validates: Requirements 14.1, 14.3, 14.4**
 
-- [ ] 6. Implement Theme and Internationalization
-  - [ ] 6.1 Create theme system with persistence
+- [x] 6. Implement Theme and Internationalization
+  - [x] 6.1 Create theme system with persistence
     - Implement light/dark theme switching with next-themes
     - Add theme preference storage in LocalStorage
     - Ensure immediate theme application without reload
     - _Requirements: 10.1, 10.2, 10.3_
 
-  - [ ] 6.2 Add internationalization support
+  - [x] 6.2 Add internationalization support
     - Implement Chinese and English language switching
     - Create translation system for all UI text
     - Add language preference persistence
     - _Requirements: 10.4, 10.5_
 
-  - [ ]* 6.3 Write property tests for theme and i18n
+  - [x]* 6.3 Write property tests for theme and i18n
     - **Property 31: Theme Persistence**
     - **Property 32: Theme Application**
     - **Property 33: Language Switching**
     - **Validates: Requirements 10.2, 10.3, 10.5**
-- [ ] 7. Implement Core Training Game Framework
-  - [ ] 7.1 Create base game architecture
+- [x] 7. Implement Core Training Game Framework
+  - [x] 7.1 Create base game architecture
     - Implement GameState interface and common game logic
     - Add difficulty adjustment system (adaptive and manual)
     - Create game session tracking and scoring system
     - Include real-time accuracy calculation
     - _Requirements: 2.1, 2.2, 2.6_
 
-  - [ ]* 7.2 Write property tests for game framework
+  - [x]* 7.2 Write property tests for game framework
     - **Property 6: Accuracy Calculation Correctness**
     - **Property 7: Difficulty Adaptation**
     - **Property 8: Performance Feedback Completeness**
     - **Validates: Requirements 2.2, 2.5, 2.6**
 
-  - [ ] 7.3 Add game session persistence
+  - [x] 7.3 Add game session persistence
     - Implement session saving after completion
     - Add session data validation before storage
     - Include performance feedback display
     - _Requirements: 2.3, 2.5_
 
-  - [ ]* 7.4 Write property test for session persistence
+  - [x]* 7.4 Write property test for session persistence
     - **Property 5: Game Session Persistence**
     - **Validates: Requirements 2.3**
 
