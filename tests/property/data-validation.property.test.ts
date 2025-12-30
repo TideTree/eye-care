@@ -14,7 +14,7 @@ describe('Data Validation Properties', () => {
                     duration: fc.integer({ min: 1, max: 7200 }),
                     score: fc.integer({ min: 0, max: 10000 }),
                     difficulty: fc.integer({ min: 1, max: 20 }),
-                    accuracy: fc.float({ min: 0, max: 100 }),
+                    accuracy: fc.float({ min: 0, max: 100 }).filter(n => !isNaN(n) && isFinite(n)),
                     rounds: fc.integer({ min: 1, max: 1000 })
                 }),
                 (session) => {
@@ -111,7 +111,7 @@ describe('Data Validation Properties', () => {
                     duration: fc.integer({ min: 1, max: 7200 }),
                     score: fc.integer({ min: 0, max: 10000 }),
                     difficulty: fc.integer({ min: 1, max: 20 }),
-                    accuracy: fc.float({ min: 0, max: 100 }),
+                    accuracy: fc.float({ min: 0, max: 100 }).filter(n => !isNaN(n) && isFinite(n)),
                     rounds: fc.integer({ min: 1, max: 1000 })
                 }),
                 (originalSession) => {

@@ -22,6 +22,9 @@ describe('Progress Tracking Properties', () => {
         clearTrainingData()
     })
 
+    // Helper to generate valid accuracy values (no NaN or Infinity)
+    const validAccuracyGenerator = fc.float({ min: 0, max: 100 }).filter(n => !isNaN(n) && isFinite(n))
+
     // Property 9: Session Retrieval Completeness
     it('should retrieve all saved training sessions', () => {
         fc.assert(
@@ -33,12 +36,15 @@ describe('Progress Tracking Properties', () => {
                         duration: fc.integer({ min: 1, max: 7200 }),
                         score: fc.integer({ min: 0, max: 10000 }),
                         difficulty: fc.integer({ min: 1, max: 20 }),
-                        accuracy: fc.float({ min: 0, max: 100 }),
+                        accuracy: validAccuracyGenerator,
                         rounds: fc.integer({ min: 1, max: 1000 })
                     }),
                     { minLength: 1, maxLength: 50 }
                 ),
                 (sessions) => {
+                    // Clear storage at the start of each iteration
+                    clearTrainingData()
+
                     // Save all sessions
                     sessions.forEach(session => saveTrainingSession(session as GameSession))
 
@@ -76,12 +82,15 @@ describe('Progress Tracking Properties', () => {
                         duration: fc.integer({ min: 1, max: 7200 }),
                         score: fc.integer({ min: 0, max: 1000 }),
                         difficulty: fc.integer({ min: 1, max: 20 }),
-                        accuracy: fc.float({ min: 0, max: 100 }),
+                        accuracy: validAccuracyGenerator,
                         rounds: fc.integer({ min: 1, max: 100 })
                     }),
                     { minLength: 2, maxLength: 20 }
                 ),
                 (gameType, sessionData) => {
+                    // Clear storage at the start of each iteration
+                    clearTrainingData()
+
                     // Create sessions with the same game type
                     const sessions = sessionData.map(data => ({
                         ...data,
@@ -126,7 +135,7 @@ describe('Progress Tracking Properties', () => {
                         duration: fc.integer({ min: 1, max: 7200 }),
                         score: fc.integer({ min: 0, max: 10000 }),
                         difficulty: fc.integer({ min: 1, max: 20 }),
-                        accuracy: fc.float({ min: 0, max: 100 }),
+                        accuracy: validAccuracyGenerator,
                         rounds: fc.integer({ min: 1, max: 1000 })
                     }),
                     { minLength: 1, maxLength: 20 }
@@ -180,7 +189,7 @@ describe('Progress Tracking Properties', () => {
                         duration: fc.integer({ min: 1, max: 3600 }),
                         score: fc.integer({ min: 0, max: 1000 }),
                         difficulty: fc.integer({ min: 1, max: 10 }),
-                        accuracy: fc.float({ min: 0, max: 100 }),
+                        accuracy: validAccuracyGenerator,
                         rounds: fc.integer({ min: 1, max: 50 })
                     }),
                     { minLength: 5, maxLength: 20 }

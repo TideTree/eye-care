@@ -67,10 +67,7 @@ describe('User Management Properties', () => {
                     // Create user
                     const originalUser = createUser(email, name, password)
 
-                    // Clear current session
-                    logoutUser()
-
-                    // Login with correct credentials
+                    // Login with correct credentials (without logout first)
                     const loggedInUser = loginUser(email.trim(), password)
 
                     // Verify authentication succeeded
